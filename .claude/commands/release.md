@@ -1,16 +1,11 @@
 ---
-description: Prepare release by bumping version and creating git tag
+description: Release a new version by merging the release-please PR
 ---
 
-Prepare a new release version (CI/CD handles the actual build):
+Release a new version. release-please owns `versionName`, `CHANGELOG.md`, the `vX.Y.Z` tag, and the GitHub release, so do not edit or create those by hand:
 
-1. Read current `versionCode` and `versionName` from `app/build.gradle.kts`
-2. Ask user for new version (suggest incrementing patch, e.g., 0.0.5 -> 0.0.6)
-3. Update `app/build.gradle.kts`:
-   - Increment `versionCode` by 1
-   - Set `versionName` to the new version
-4. Commit the version bump: `git add app/build.gradle.kts && git commit -m "chore: bump version to vX.Y.Z"`
-5. Create matching git tag: `git tag vX.Y.Z`
-6. Push commit and tag: `git push && git push --tags`
-7. Report that GitHub Actions will build and release the APK
-8. Summarize commits up to this version and use gh cli for creating release notes accordingly `gh release edit <tag> -n <string>`, the notes should notably highlights new features and improvements only matters to an end user
+1. Find the open release PR that release-please maintains on `main`. If there is none, report that no releasable commits have landed and stop
+2. Check that `versionCode` in `app/build.gradle.kts` is higher than in the last release tag. release-please does not change it. If it is not higher, increment it by 1 in a separate PR and get that merged first
+3. Show the user the proposed version and changelog, and ask for confirmation before merging the release PR
+4. After the merge, report that GitHub Actions will build the APK and attach it to the release
+5. Rewrite the release notes for end users with `gh release edit <tag> -n <string>`. Highlight only the new features and improvements that matter to them

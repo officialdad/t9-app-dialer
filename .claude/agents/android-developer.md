@@ -30,7 +30,7 @@ When reviewing Android code:
 - Resources in correct folders (values/, layout/, drawable/)
 - String resources used instead of hardcoded text
 - Dimensions in dp, text sizes in sp
-- Theme attributes used for colors (@?attr/colorPrimary)
+- Theme attributes used for colors (`?attr/colorPrimary`)
 - Layout performance (avoid deep nesting)
 
 ### Kotlin Best Practices
