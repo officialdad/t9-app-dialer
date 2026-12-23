@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## MCP Usage
 
-- **Always use Context7 MCP** when needing library/API documentation, code generation, setup, or configuration steps — without requiring the user to explicitly ask for it.
+- Use Context7 MCP for library and API documentation, including when generating code, setup, or configuration steps that depend on it. Do not wait for the user to ask.
 
 ## Project Overview
 
@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Tech Stack
 - **Language**: Kotlin 2.1.0
-- **Build**: Gradle 8.7.3 (Kotlin DSL)
+- **Build**: Android Gradle Plugin 8.7.3, Gradle 9.2.0 wrapper (Kotlin DSL)
 - **Min SDK**: 23 (Android 6.0)
 - **Target SDK**: 34 (Android 14)
 - **Dependencies**: AndroidX Core KTX, AppCompat, Material Design, Coroutines
@@ -40,7 +40,7 @@ settings.gradle.kts            # Project settings
 - **Clean**: `gradle clean`
 - **Install**: `termux-open app/build/outputs/apk/debug/app-debug.apk`
 
-**Important**: All development is done in Termux. Always run `termux-open` as the final step after a successful build so the user can test the app.
+In Termux, run `termux-open` as the final step after a successful build so the user can test the app.
 
 ### Architecture Notes
 - Single-activity app with dialog-style window
@@ -50,111 +50,24 @@ settings.gradle.kts            # Project settings
 - Pre-computed T9 sequences for fast matching
 
 ### CI/CD
-- GitHub Actions builds release APK on version tags (`v*`)
-- Use `/release` command to bump version and trigger
+- release-please opens a release PR from the conventional commits on `main`. Merging it sets `versionName`, creates the `v*` tag, and publishes the GitHub release
+- The published release starts the GitHub Actions build that attaches the signed APK
+- Use the `/release` command to take a release through this flow
 
-## Universal Development Guidelines
-
-### Code Quality Standards
-- Write clean, readable, and maintainable code
-- Follow consistent naming conventions across the project
-- Use meaningful variable and function names
-- Keep functions focused and single-purpose
-- Add comments for complex logic and business rules
+## Working Rules
 
 ### Git Workflow
-- Use descriptive commit messages following conventional commits format
-- Create feature branches for new development
-- Keep commits atomic and focused on single changes
-- Use pull requests for code review before merging
-- Maintain a clean commit history
+- Use conventional commit messages. release-please derives the version and changelog from them
+- Work on a feature branch and merge through a pull request
+- Keep commits atomic and focused on a single change
 
-### Documentation
-- Keep README.md files up to date
-- Document public APIs and interfaces
-- Include usage examples for complex features
-- Maintain inline code documentation
-- Update documentation when making changes
-
-### Testing Approach
+### Quality
 - Write tests for new features and bug fixes
-- Maintain good test coverage
-- Use descriptive test names that explain the expected behavior
-- Organize tests logically by feature or module
-- Run tests before committing changes
+- Update `README.md` when user-visible behavior changes
 
-### Security Best Practices
+### Security
 - Never commit sensitive information (API keys, passwords, tokens)
-- Use environment variables for configuration
-- Validate input data and sanitize outputs
-- Follow principle of least privilege
-- Keep dependencies updated
-
-## Project Structure Guidelines
-
-### File Organization
-- Group related files in logical directories
-- Use consistent file and folder naming conventions
-- Separate source code from configuration files
-- Keep build artifacts out of version control
-- Organize assets and resources appropriately
-
-### Configuration Management
-- Use configuration files for environment-specific settings
-- Centralize configuration in dedicated files
-- Use environment variables for sensitive or environment-specific data
-- Document configuration options and their purposes
-- Provide example configuration files
-
-## Development Workflow
-
-### Before Starting Work
-1. Pull latest changes from main branch
-2. Create a new feature branch
-3. Review existing code and architecture
-4. Plan the implementation approach
-
-### During Development
-1. Make incremental commits with clear messages
-2. Run tests frequently to catch issues early
-3. Follow established coding standards
-4. Update documentation as needed
-
-### Before Submitting
-1. Run full test suite
-2. Check code quality and formatting
-3. Update documentation if necessary
-4. Create clear pull request description
-
-## Common Patterns
-
-### Error Handling
-- Use appropriate error handling mechanisms for the language
-- Provide meaningful error messages
-- Log errors appropriately for debugging
-- Handle edge cases gracefully
 - Don't expose sensitive information in error messages
-
-### Performance Considerations
-- Profile code for performance bottlenecks
-- Optimize database queries and API calls
-- Use caching where appropriate
-- Consider memory usage and resource management
-- Monitor and measure performance metrics
-
-### Code Reusability
-- Extract common functionality into reusable modules
-- Use dependency injection for better testability
-- Create utility functions for repeated operations
-- Design interfaces for extensibility
-- Follow DRY (Don't Repeat Yourself) principle
-
-## Review Checklist
-
-Before marking any task as complete:
-- [ ] Code follows established conventions
-- [ ] Tests are written and passing
-- [ ] Documentation is updated
-- [ ] Security considerations are addressed
-- [ ] Performance impact is considered
-- [ ] Code is reviewed for maintainability
+- Validate input data and sanitize outputs
+- Follow the principle of least privilege
+- Keep dependencies updated
